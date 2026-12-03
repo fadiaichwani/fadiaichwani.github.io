@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fadia Putri Ichwani · Ocean Engineering Portfolio</title>
+<meta name="description" content="Engineering portfolio of Fadia Putri Ichwani, Ocean Engineer: subsea pipelines, structural analysis and metocean modelling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="name" href="#top">Fadia Putri Ichwani</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Engineering portfolio</p>
+    <h1>Fadia Putri Ichwani</h1>
+    <p class="lead">Ocean Engineer · Subsea pipelines, structural analysis and metocean</p>
+    <p class="intro">Master of Ocean Engineering candidate at Institut Teknologi Bandung. My work covers nonlinear finite element modelling of subsea pipelines and floating structures, VIV fatigue assessment to DNV-RP-F105, metocean modelling to ISO 19901-1, and consulting studies on pipeline routing, coastal protection and risk-based inspection.</p>
+    <div class="links">
+      <a href="mailto:fadia.ichwani@gmail.com">fadia.ichwani@gmail.com</a>
+      <a href="https://linkedin.com/in/fadia-ptrch/" target="_blank" rel="noopener">LinkedIn</a>
+      <span>Bandung, Indonesia</span>
+    </div>
+  </div>
+</header>
+
+<section id="projects" aria-label="Project index">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <ul class="index">
+      <li><a href="#thesis"><div class="thumb"><img src="images/thesis-abaqus-model.jpg" alt="" loading="lazy"></div><div class="label"><span class="num">01</span><span class="title">Multi-span subsea pipeline fatigue</span><span class="sub">Master's thesis · Abaqus, FatFree</span></div></a></li>
+      <li><a href="#floating"><div class="thumb"><img src="images/bima-site.jpg" alt="" loading="lazy"></div><div class="label"><span class="num">02</span><span class="title">Floating school under subsidence and waves</span><span class="sub">Research Assistant · OrcaFlex, Abaqus</span></div></a></li>
+      <li><a href="#ngl"><div class="thumb fit"><img src="images/ngl-workflow.jpg" alt="" loading="lazy"></div><div class="label"><span class="num">03</span><span class="title">Onshore NGL pipeline integrity and risk</span><span class="sub">Consulting · API 1163, RBI, QGIS</span></div></a></li>
+      <li><a href="#coastal"><div class="thumb fit"><img src="images/coastal.jpg" alt="" loading="lazy"></div><div class="label"><span class="num">04</span><span class="title">Coastal protection for a pipeline corridor</span><span class="sub">Consulting · MCDA, design and MTO</span></div></a></li>
+      <li><a href="#terminal"><div class="thumb fit"><img src="images/terminal.jpg" alt="" loading="lazy"></div><div class="label"><span class="num">05</span><span class="title">Fuel terminal concept selection</span><span class="sub">Consulting · routing, MCA, CAPEX/OPEX, risk</span></div></a></li>
+      <li><a href="#hdpe"><div class="thumb fit"><img src="images/hdpe.jpg" alt="" loading="lazy"></div><div class="label"><span class="num">06</span><span class="title">Inter-island HDPE water pipeline</span><span class="sub">Consulting · routing, stability, seismic strain</span></div></a></li>
+      <li><a href="#metocean"><div class="thumb"><img src="images/kupang-mesh.jpg" alt="" loading="lazy"></div><div class="label"><span class="num">07</span><span class="title">Metocean and coastal modelling</span><span class="sub">MIKE 21/3 · EVA · ISO 19901-1</span></div></a></li>
+      <li><a href="#fe"><div class="thumb"><img src="images/fe-pipe.jpg" alt="" loading="lazy"></div><div class="label"><span class="num">08</span><span class="title">Nonlinear FE of a jacket and a subsea pipe</span><span class="sub">Academic · Abaqus pushover</span></div></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 1. Thesis -->
+<section id="thesis" class="project">
+  <div class="wrap">
+    <div class="card">
+    <div class="head">
+      <p class="cat">Master's thesis · ITB · 2025–2026</p>
+      <h3>Influence of as-laid pipe–seabed contact on the modal response and fatigue life of multi-span subsea pipelines</h3>
+      <p class="meta">Abaqus · FatFree · Python · DNV-RP-F105</p>
+    </div>
+    <div class="grid">
+      <div class="text">
+        <h4>Problem</h4>
+        <p>On an uneven seabed a pipeline can span several valleys. Whether it still rests on a valley floor after laying changes its spans, natural frequencies and VIV fatigue.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Built interacting multi-span pipeline models in Abaqus with nonlinear pipe–seabed contact, residual lay tension and operational loads, followed by prestressed modal analysis.</li>
+          <li>Ran 106 FE cases varying valley depth and length, retained installation tension and shoulder geometry.</li>
+          <li>Assessed VIV fatigue life with FatFree following DNV-RP-F105.</li>
+          <li>Wrote Python scripts to generate the models and to extract and compare results across cases.</li>
+        </ul>
+        <h4>Result</h4>
+        <p>The as-laid contact condition (span length, gap, and whether valley-floor contact is kept or lost) governed the fatigue response. Computed fatigue life ranged from less than one year to no VIV excitation.</p>
+      </div>
+      <div class="figs two">
+        <figure class="wide"><img src="images/thesis-abaqus-model.jpg" alt="Abaqus model of the pipeline on a seabed with two valleys" loading="lazy"><figcaption>Abaqus model: pipeline on a rigid seabed surface with two valleys and a shoulder; residual lay tension applied at the free end.</figcaption></figure>
+        <figure class="wide"><img src="images/thesis-abaqus-modes.jpg" alt="First in-line and cross-flow mode shapes from Abaqus" loading="lazy"><figcaption>First in-line and cross-flow mode shapes from the prestressed modal analysis in Abaqus.</figcaption></figure>
+        <figure><img src="images/thesis-aslaid.jpg" alt="Two-span and three-span as-laid configurations" loading="lazy"><figcaption>As-laid configurations: two-span (no floor contact) and three-span (pipe rests on the valley floor).</figcaption></figure>
+        <figure><img src="images/thesis-fatigue.jpg" alt="Fatigue life against valley length" loading="lazy"><figcaption>Fatigue life against valley length for three valley depths (FatFree, DNV-RP-F105).</figcaption></figure>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Floating school -->
+<section id="floating" class="project">
+  <div class="wrap">
+    <div class="card">
+    <div class="head">
+      <p class="cat">Research Assistant · ITB Ocean Engineering · Jun 2026 – present</p>
+      <h3>Coupled land subsidence and wave modelling with structural response analysis for floating housing</h3>
+      <p class="meta">Field verification · ECMWF hindcast · OrcaFlex · Abaqus · Python</p>
+    </div>
+    <div class="grid">
+      <div class="text">
+        <h4>Context</h4>
+        <p>Land subsidence in Timbulsloko, Demak, has left houses and public buildings permanently flooded. The project assesses a floating school under present conditions, 10 years of subsidence and extreme waves.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Verified the existing floating school through field measurements and stakeholder consultations, and turned the findings into structural model inputs.</li>
+          <li>Analysed extreme wind and wave conditions from ECMWF hindcast data in Python and prepared wind and wave roses.</li>
+          <li>Developing an Abaqus time-history model driven by OrcaFlex motions and reaction forces to check stress and deformation of the timber frame and steel rods.</li>
+        </ul>
+        <h4>Status</h4>
+        <p>Four cases (pinned and fixed connections, Year 0 and Year 10) are analysed. Results are being prepared for a journal manuscript.</p>
+      </div>
+      <div class="figs two">
+        <figure><img src="images/bima-site.jpg" alt="Flooded houses at the Timbulsloko site" loading="lazy"><figcaption>Site visit, Timbulsloko (June 2026).</figcaption></figure>
+        <figure><img src="images/bima-windrose.jpg" alt="Wind rose 2006 to 2025" loading="lazy"><figcaption>Wind rose, 2006–2025 (ECMWF hindcast).</figcaption></figure>
+        <figure><img src="images/bima-config.jpg" alt="Substructure members of the finite element model" loading="lazy"><figcaption>Substructure members of the FE model.</figcaption></figure>
+        <figure><img src="images/bima-stress.jpg" alt="Timber stress contours for four cases" loading="lazy"><figcaption>Timber stress parallel to the grain at the governing instant for four cases (Abaqus).</figcaption></figure>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. NGL -->
+<section id="ngl" class="project">
+  <div class="wrap">
+    <div class="card">
+    <div class="head">
+      <p class="cat">Freelance Engineering Analyst · Aug 2026 – present</p>
+      <h3>Integrity and risk assessment of an 86.6 km onshore NGL pipeline</h3>
+      <p class="meta">API 1163 · Muhlbauer index model · RBI · QGIS · DEMNAS</p>
+    </div>
+    <div class="grid">
+      <div class="text">
+        <h4>Context</h4>
+        <p>An onshore natural gas liquids (NGL) pipeline needed an integrity review and an inspection plan for 2027–2031.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Compiled design, operating and inspection data for the pipeline and its facilities.</li>
+          <li>Assessed piggability against 18 criteria referenced to API 1163 through document review, client discussions and a site visit.</li>
+          <li>Developed a semi-quantitative, index-based risk method: probability of failure from four indices and consequence of failure from six factors, converted to classes on a 5 × 5 matrix.</li>
+          <li>Applied it to 174 segments of 500 m and produced risk zone maps in QGIS.</li>
+          <li>Proposed mitigation by risk driver and a risk-based inspection plan, with inspection points at low-elevation locations from DEMNAS data.</li>
+        </ul>
+        <h4>Result</h4>
+        <p>A tight hot bend makes the line unpiggable for the current ILI tool, so targeted UT/DR was recommended. Inspection intervals: 2 years for Low to Moderate zones and 5 years for Low zones.</p>
+      </div>
+      <div class="figs">
+        <figure><img src="images/ngl-workflow.jpg" alt="Risk assessment workflow and generic risk matrix" loading="lazy"><figcaption>Assessment workflow and a generic 5 × 5 risk matrix (illustrative schematic).</figcaption></figure>
+        <figure><img src="images/ngl-summary.jpg" alt="Number of segments per risk class and dominant driver" loading="lazy"><figcaption>Segment results: risk class and dominant risk driver (174 segments).</figcaption></figure>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Coastal -->
+<section id="coastal" class="project">
+  <div class="wrap">
+    <div class="card">
+    <div class="head">
+      <p class="cat">Consulting project · Apr – Jul 2026</p>
+      <h3>Coastal protection study for an abrasion-exposed pipeline site</h3>
+      <p class="meta">Options study · MCDA · datasheets · specifications · MTO · cost estimate</p>
+    </div>
+    <div class="grid">
+      <div class="text">
+        <h4>Context</h4>
+        <p>Shoreline abrasion at an oil and gas field threatened an existing pipeline route.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Developed coastal protection design alternatives to stop the abrasion and protect the pipeline route.</li>
+          <li>Screened and evaluated four options with multi-criteria decision analysis (MCDA): combi wall, revetment repair, breakwater repair with revetment tidy-up, and new breakwater with revetment tidy-up.</li>
+          <li>Prepared datasheets for the protection elements, technical specifications for works and materials, material take-offs (MTO) and cost estimates.</li>
+        </ul>
+      </div>
+      <div class="figs">
+        <figure><img src="images/coastal.jpg" alt="Schematic plan of shoreline abrasion and a typical rock revetment section" loading="lazy"><figcaption>The problem and a typical rock revetment section (illustrative schematic, not the project design).</figcaption></figure>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Terminal -->
+<section id="terminal" class="project">
+  <div class="wrap">
+    <div class="card">
+    <div class="head">
+      <p class="cat">Consulting project · Mar – Apr 2026</p>
+      <h3>Offshore terminal concept study: fuel product pipeline and mooring options</h3>
+      <p class="meta">Route selection · CAPEX/OPEX · MCA · risk (DNV-RP-F116, DNV-RP-F107) · AutoCAD</p>
+    </div>
+    <div class="grid">
+      <div class="text">
+        <h4>Context</h4>
+        <p>A fuel terminal needed a new way to receive product from tankers. Four configurations were feasible.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Defined route selection principles and assessed seabed conditions: roughness, slope, vessel traffic and sedimentation.</li>
+          <li>Estimated CAPEX, OPEX and equivalent annual cost per option, benchmarked against a consultant database.</li>
+          <li>Ranked the options with multi-criteria analysis (technical 30%, cost 70%).</li>
+          <li>Assessed initial and residual risk with mitigation using a PoF–CoF matrix and ALARP, referenced to DNV-RP-F116 and DNV-RP-F107.</li>
+          <li>Prepared AutoCAD layouts for comparison.</li>
+        </ul>
+      </div>
+      <div class="figs">
+        <figure><img src="images/terminal.jpg" alt="Schematic of four terminal configurations" loading="lazy"><figcaption>The four configurations compared (illustrative schematic, not the project layout).</figcaption></figure>
+        <table>
+          <thead><tr><th>Option</th><th>Configuration</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Submarine pipeline + conventional buoy mooring</td></tr>
+            <tr><td>2</td><td>Submarine pipeline + single point mooring</td></tr>
+            <tr><td>3</td><td>Trestle + jetty</td></tr>
+            <tr><td>4</td><td>Submarine pipeline + jetty island</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. HDPE -->
+<section id="hdpe" class="project">
+  <div class="wrap">
+    <div class="card">
+    <div class="head">
+      <p class="cat">Consulting project · Jan – May 2026</p>
+      <h3>Inter-island HDPE water transmission pipeline (pre-feasibility)</h3>
+      <p class="meta">Corridor MCA · on-bottom stability (AWWA M55) · protection · seismic strain</p>
+    </div>
+    <div class="grid">
+      <div class="text">
+        <h4>Context</h4>
+        <p>A pre-feasibility study for an HDPE water transmission pipeline connecting 10 islands.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Set the pipeline corridor through multi-criteria analysis of geohazards, navigation safety, bathymetry, seabed slope and subsea obstacles, using BATNAS, nautical charts, C-MAP and satellite imagery.</li>
+          <li>Developed two landing point options.</li>
+          <li>Sized concrete ballast weights and spacing for on-bottom stability following AWWA M55.</li>
+          <li>Proposed route-specific protection: burial, HDD or auger boring at crossings, trenching, concrete mattresses at subsea crossings, and rock dumping in busy shipping channels.</li>
+          <li>Evaluated seismic strain for a 2,475-year return period PGA of 0.25g–0.30g.</li>
+        </ul>
+        <table>
+          <thead><tr><th>Seismic strain check</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Governing seismic strain</td><td class="num">0.0002</td></tr>
+            <tr><td>Tensile strain limit</td><td class="num">3%</td></tr>
+            <tr><td>Critical buckling strain</td><td class="num">0.055–0.056</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figs">
+        <figure><img src="images/hdpe.jpg" alt="Schematic plan and profile of the inter-island pipeline protection" loading="lazy"><figcaption>Corridor concept and how protection changes along the route (illustrative schematic, not the project route).</figcaption></figure>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Metocean -->
+<section id="metocean" class="project">
+  <div class="wrap">
+    <div class="card">
+    <div class="head">
+      <p class="cat">Bachelor's thesis and PT Dinamaritama Konsultan Rekayasa · 2025</p>
+      <h3>Metocean and coastal numerical modelling with MIKE 21/3</h3>
+      <p class="meta">Hydrodynamics · spectral waves · mud transport · EVA · ISO 19901-1</p>
+    </div>
+    <div class="grid">
+      <div class="text">
+        <h4>FPSO site, Kupang waters (Bachelor's thesis)</h4>
+        <ul>
+          <li>Prepared the metocean design basis for a proposed FPSO site following ISO 19901-1.</li>
+          <li>Ran coupled hydrodynamic and spectral wave models in MIKE 21/3. Validated tide against SRGI BIG station data and waves against ERA5 (normalised RMSE below 5%), and currents against Copernicus Marine (below 15%).</li>
+          <li>Derived 2- to 100-year extremes from a 20-year dataset with extreme value analysis (EVA).</li>
+        </ul>
+        <h4>Port area sedimentation study</h4>
+        <ul>
+          <li>Built coupled MIKE 21 hydrodynamic, spectral wave and mud transport models with a 2022 shoreline as initial condition.</li>
+          <li>Validated tide (normalised RMSE 4.31%) and waves (5.86%), and compared simulated and observed shorelines.</li>
+          <li>Concluded the model can be used to assess sand trap options against channel sedimentation.</li>
+        </ul>
+      </div>
+      <div class="figs two">
+        <figure class="wide"><img src="images/kupang-mesh.jpg" alt="Model domain bathymetry and mesh" loading="lazy"><figcaption>Kupang model domain: bathymetry and flexible mesh.</figcaption></figure>
+        <figure><img src="images/kupang-windrose.jpg" alt="Wind rose 2004 to 2023" loading="lazy"><figcaption>Wind rose, 2004–2023.</figcaption></figure>
+        <figure><img src="images/kupang-waverose.jpg" alt="Wave rose 2004 to 2023" loading="lazy"><figcaption>Wave rose, 2004–2023.</figcaption></figure>
+        <figure class="wide"><img src="images/bengkulu.jpg" alt="Schematic of port sedimentation and coupled modelling workflow" loading="lazy"><figcaption>Port sedimentation study: problem and modelling workflow (illustrative schematic, not the project site).</figcaption></figure>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FE academic -->
+<section id="fe" class="project">
+  <div class="wrap">
+    <div class="card">
+    <div class="head">
+      <p class="cat">Course project · Finite Element Method for Ocean Structures · 2025</p>
+      <h3>Nonlinear finite element analysis of a jacket platform and a subsea pipe</h3>
+      <p class="meta">Abaqus · material nonlinearity · pushover · MATLAB</p>
+    </div>
+    <div class="grid">
+      <div class="text">
+        <h4>Jacket platform</h4>
+        <ul>
+          <li>Modelled a jacket in Abaqus with nonlinear ASTM A36 material and Morison wave loads computed in MATLAB.</li>
+          <li>Ran three stages: self-weight check, in-place analysis with member optimisation, and pushover with the environmental load increased to 10 times to find the ultimate capacity.</li>
+        </ul>
+        <h4>Subsea pipe</h4>
+        <ul>
+          <li>Modelled an API 5L X52 pipe section with nonlinear material and traced the displacement–stress response to ultimate stress for five load cases.</li>
+        </ul>
+        <h4>Other academic projects</h4>
+        <ul>
+          <li>Subsea pipeline design (2025): wall thickness, on-bottom stability and free-span checks in Mathcad; S-lay installation in OrcaFlex.</li>
+          <li>Fixed platform in-place analysis (2024): four-legged jacket in SACS to API RP 2A and AISC.</li>
+        </ul>
+      </div>
+      <div class="figs two">
+        <figure><img src="images/fe-jacket.jpg" alt="Jacket geometry in Abaqus" loading="lazy"><figcaption>Jacket geometry in Abaqus.</figcaption></figure>
+        <figure><img src="images/fe-pushover.jpg" alt="Pushover force against displacement" loading="lazy"><figcaption>Pushover: force against displacement.</figcaption></figure>
+        <figure class="wide"><img src="images/fe-pipe.jpg" alt="Von Mises stress in the pipe" loading="lazy"><figcaption>Von Mises stress in the pipe at ultimate stress (one load case).</figcaption></figure>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h4>Software</h4><p>Abaqus, FatFree, OrcaFlex, SACS, MIKE 21/3, Mathcad, QGIS, AutoCAD, Microsoft Project, Excel, Python (scripting)</p></div>
+      <div><h4>Technical</h4><p>Finite element analysis, free span and VIV fatigue, on-bottom stability, pipe–seabed interaction, pipeline protection, risk assessment and RBI, piggability assessment, metocean and extreme value analysis, coastal protection, sediment transport modelling</p></div>
+      <div><h4>Codes and standards</h4><p>DNV-ST-F101, DNV-RP-F105, DNV-RP-F109, DNV-RP-F114, DNV-RP-F116, DNV-RP-F107, ISO 19901-1, ASME B31.4, API RP 2A, AISC, API 1163, AWWA M55</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="links" style="margin-top: 0">
+      <a href="mailto:fadia.ichwani@gmail.com">fadia.ichwani@gmail.com</a>
+      <a href="https://linkedin.com/in/fadia-ptrch/" target="_blank" rel="noopener">linkedin.com/in/fadia-ptrch</a>
+      <span>Bandung, Indonesia</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Client names, locations and data are withheld. Figures for consulting projects are illustrative schematics drawn for this portfolio, not project deliverables. All images © Fadia Putri Ichwani; please do not reuse without permission.</p>
+  </div>
+</footer>
+
+<script src="protect.js"></script>
+</body>
+</html>
