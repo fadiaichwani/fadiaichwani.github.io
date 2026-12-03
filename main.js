@@ -11,66 +11,76 @@
     if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p')) e.preventDefault();
   });
 
-  /* ---------- Hero: pipeline free span under VIV (illustrative) ---------- */
+  /* ---------- Hero: pipeline free spans under current-induced VIV (illustrative) ---------- */
   var svg = document.getElementById('viv');
   if (svg) {
-    var W = 800, base = 200;
-    var valleys = [{ c: 330, w: 95, d: 80 }, { c: 600, w: 70, d: 62 }];
+    var NS = 'http://www.w3.org/2000/svg';
+    var W = 800, base = 222;
+    var valleys = [{ c: 330, w: 95, d: 58 }, { c: 600, w: 70, d: 46 }];
     function seabed(x) {
       var y = base;
-      valleys.forEach(function (v) {
-        var t = (x - v.c) / v.w;
-        y += v.d * Math.exp(-Math.pow(t, 4));
-      });
-      return y;
+      valleys.forEach(function (v) { y += v.d * Math.exp(-Math.pow((x - v.c) / v.w, 4)); });
+      return y + 0.9 * (1 + Math.sin(x / 6.5));          // small sand ripples, never above base
     }
-    // span shape: pipe bridges each valley with a shallow sag
-    function pipeStatic(x) {
-      var y = base;
-      valleys.forEach(function (v) {
-        var half = v.w * 1.25;
-        if (Math.abs(x - v.c) < half) {
-          var s = Math.cos((x - v.c) / half * Math.PI / 2);
-          y += v.d * 0.42 * s * s;
-        }
-      });
-      return Math.min(y, seabed(x)) - 5;
-    }
-    function modeShape(x, v) {
+    function spanShape(x, v) {
       var half = v.w * 1.25;
       if (Math.abs(x - v.c) >= half) return 0;
       var s = Math.cos((x - v.c) / half * Math.PI / 2);
       return s * s;
     }
-    var N = 160, xs = [];
+    function pipeStatic(x) {
+      var y = base;
+      valleys.forEach(function (v) { y += v.d * 0.42 * spanShape(x, v); });
+      return Math.min(y, seabed(x)) - 5;
+    }
+    var N = 200, xs = [];
     for (var i = 0; i <= N; i++) xs.push(i * W / N);
-    var bedD = 'M0 300 ' + xs.map(function (x) { return 'L' + x.toFixed(1) + ' ' + seabed(x).toFixed(1); }).join(' ') + ' L' + W + ' 300 Z';
-    var bedLine = 'M' + xs.map(function (x) { return x.toFixed(1) + ' ' + seabed(x).toFixed(1); }).join(' L');
-    document.getElementById('viv-seabed').setAttribute('d', bedD);
-    document.getElementById('viv-seabed-line').setAttribute('d', bedLine);
+    function line(fy) { return 'M' + xs.map(function (x) { return x.toFixed(1) + ' ' + fy(x).toFixed(1); }).join(' L'); }
+    document.getElementById('viv-seabed').setAttribute('d', 'M0 300 L' + xs.map(function (x) { return x.toFixed(1) + ' ' + seabed(x).toFixed(1); }).join(' L') + ' L' + W + ' 300 Z');
+    document.getElementById('viv-seabed-line').setAttribute('d', line(seabed));
+    document.getElementById('viv-shadow').setAttribute('d', line(function (x) { return seabed(x) + 1; }));
+    var edge = document.getElementById('viv-edge');
     var pipe = document.getElementById('viv-pipe');
+    var shine = document.getElementById('viv-shine');
 
-    // current arrows
-    var flow = document.getElementById('viv-flow');
-    var ns = 'http://www.w3.org/2000/svg';
-    var arrows = [];
-    for (var a = 0; a < 6; a++) {
-      var p = document.createElementNS(ns, 'path');
-      p.setAttribute('d', 'M0 0 h26 m-6 -4 l6 4 l-6 4');
-      flow.appendChild(p);
-      arrows.push({ el: p, x: a * 140, y: 120 + (a % 3) * 22 });
+    // current: flowing streamlines
+    var streamsG = document.getElementById('viv-streams');
+    var streams = [];
+    for (var k = 0; k < 5; k++) {
+      var y0 = 50 + k * 32, ph = k * 1.7, amp = 4 + (k % 3) * 2;
+      var d = 'M-20 ' + y0;
+      for (var x = -20; x <= W + 20; x += 20) d += ' L' + x + ' ' + (y0 + amp * Math.sin(x / 70 + ph)).toFixed(1);
+      var base_ = document.createElementNS(NS, 'path');
+      base_.setAttribute('d', d); base_.setAttribute('class', 'stream-base');
+      streamsG.appendChild(base_);
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d); p.setAttribute('class', 'stream');
+      p.style.strokeDasharray = (60 + k * 12) + ' ' + (420 + k * 40);
+      streamsG.appendChild(p);
+      streams.push({ el: p, speed: 70 + (k % 3) * 25, off: k * 137 });
+    }
+    // current: drifting suspended particles
+    var partsG = document.getElementById('viv-particles');
+    var parts = [];
+    for (var q = 0; q < 34; q++) {
+      var c = document.createElementNS(NS, 'circle');
+      var r = 0.8 + Math.random() * 1.6;
+      c.setAttribute('r', r.toFixed(2)); c.setAttribute('class', 'particle');
+      partsG.appendChild(c);
+      parts.push({ el: c, x: Math.random() * W, y: 30 + Math.random() * 190, v: 25 + Math.random() * 35, ph: Math.random() * 6.28 });
     }
 
     function draw(t) {
-      var amp1 = 9 * Math.sin(t * 2.4), amp2 = 6 * Math.sin(t * 3.1 + 1.2);
-      var d = 'M' + xs.map(function (x) {
-        var y = pipeStatic(x) + amp1 * modeShape(x, valleys[0]) + amp2 * modeShape(x, valleys[1]);
-        return x.toFixed(1) + ' ' + y.toFixed(1);
-      }).join(' L');
-      pipe.setAttribute('d', d);
-      arrows.forEach(function (o) {
-        var x = (o.x + t * 40) % (W + 60) - 40;
-        o.el.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + o.y + ')');
+      var a1 = 8 * Math.sin(t * 2.4), a2 = 5.5 * Math.sin(t * 3.1 + 1.2);
+      var fy = function (x) { return pipeStatic(x) + a1 * spanShape(x, valleys[0]) + a2 * spanShape(x, valleys[1]); };
+      var d = line(fy);
+      edge.setAttribute('d', d); pipe.setAttribute('d', d);
+      shine.setAttribute('d', line(function (x) { return fy(x) - 2.2; }));
+      streams.forEach(function (s) { s.el.style.strokeDashoffset = (-(t * s.speed + s.off)).toFixed(1); });
+      parts.forEach(function (o) {
+        var x = (o.x + t * o.v) % (W + 20) - 10;
+        var y = o.y + 3 * Math.sin(t * 0.8 + o.ph);
+        o.el.setAttribute('cx', x.toFixed(1)); o.el.setAttribute('cy', y.toFixed(1));
       });
     }
     if (reduceMotion) {
@@ -82,6 +92,7 @@
         if (running) draw((ts - t0) / 1000);
         requestAnimationFrame(loop);
       };
+      draw(0);
       requestAnimationFrame(loop);
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) { running = es[0].isIntersecting; }).observe(svg);
@@ -209,8 +220,8 @@
     var tx = 0, ty = 0, cx = 0, cy = 0;
     heroEl.addEventListener('mousemove', function (e) {
       var r = heroEl.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * -24;
-      ty = ((e.clientY - r.top) / r.height - 0.5) * -16;
+      tx = ((e.clientX - r.left) / r.width - 0.5) * -30;
+      ty = 0;
     });
     heroEl.addEventListener('mouseleave', function () { tx = 0; ty = 0; });
     (function ease() {
